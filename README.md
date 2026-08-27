@@ -17,9 +17,11 @@ Two opt-in settings cover colors that are stored blue-first:
 
 ## Development
 
-`npm run build` bundles the extension, `npm test` runs the unit tests in
-[`test/unit`](test/unit), and <kbd>F5</kbd> launches it in an Extension
-Development Host against the fixtures in [`test/fixture`](test/fixture).
+`npm run lint`, `npm test` (the unit tests in [`test/unit`](test/unit)) and
+`npm run build` are what CI runs on every pull request. <kbd>F5</kbd> launches
+the extension in an Extension Development Host against the fixtures in
+[`test/fixture`](test/fixture); with the recommended Mocha Test Explorer
+extension the unit tests also show up in the Testing view.
 
 ## Questionnaire
 

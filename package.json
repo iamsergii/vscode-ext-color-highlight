@@ -24,6 +24,7 @@
     "vscode:prepublish": "webpack --mode production",
     "dev": "webpack --mode development -w",
     "force-resolutions": "npx npm-force-resolutions",
+    "lint": "eslint src test",
     "test": "mocha"
   },
   "bugs": {
