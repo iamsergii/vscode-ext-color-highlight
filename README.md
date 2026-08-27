@@ -15,6 +15,12 @@ Two opt-in settings cover colors that are stored blue-first:
 `color-highlight.useVCL` for Delphi / C++Builder `TColor` values. See
 [BGR and VCL color support](docs/vcl-and-bgr-colors.md).
 
+## Development
+
+`npm run build` bundles the extension, `npm test` runs the unit tests in
+[`test/unit`](test/unit), and <kbd>F5</kbd> launches it in an Extension
+Development Host against the fixtures in [`test/fixture`](test/fixture).
+
 ## Questionnaire
 
 Please answer the questions in this questionnaire. Your feedback is very valuable and will help me improve this extension.
