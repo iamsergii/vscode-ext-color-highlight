@@ -1,7 +1,28 @@
+# Everything the packaged extension does not need. The published bundle in
+# dist/ is self contained: it only requires "vscode" and Node builtins, so
+# neither the sources nor node_modules have to ship.
+
+.github/**
 .vscode/**
 .vscode-test/**
+docs/**
+node_modules/**
+src/**
 test/**
-.gitignore
-jsconfig.json
-vsc-extension-quickstart.md
+
+.babelrc
+.editorconfig
 .eslintrc
+.eslintrc.json
+.gitignore
+.mocharc.json
+jsconfig.json
+webpack.config.js
+vsc-extension-quickstart.md
+
+*.vsix
+
+# GNU Global tag files, if someone has indexed the tree
+GPATH
+GRTAGS
+GTAGS
