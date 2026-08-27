@@ -6,13 +6,16 @@ const colorRgb = /([.\d]{1,5})[^\S\n]*(?<commaOrSpace>[^\S\n]|,)[^\S\n]*([.\d]{1
 /**
  * @export
  * @param {string} text
+ * @param {object} config
  * @returns {{
  *  start: number,
  *  end: number,
  *  color: string
  * }}
  */
-export async function findRgbNoFn(text) {
+export async function findRgbNoFn(text, config = {}) {
+  const useBGR = config.useBGR || false;
+
   let match = colorRgb.exec(text);
   let result = [];
 
@@ -22,11 +25,12 @@ export async function findRgbNoFn(text) {
     const end = colorRgb.lastIndex;
 
     try {
-      const color = Color.rgb(
-        parseInt(red),
-        parseInt(green),
-        parseInt(blue)
-      ).string();
+      // If BGR is enabled, swap red and blue
+      const r = useBGR ? parseInt(blue) : parseInt(red);
+      const g = parseInt(green);
+      const b = useBGR ? parseInt(red) : parseInt(blue);
+
+      const color = Color.rgb(r, g, b).string();
 
       result.push({
         start,

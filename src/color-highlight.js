@@ -14,6 +14,7 @@ import { findHslNoFn } from './strategies/hslWithoutFunction';
 import { findHexARGB, findHexRGBA } from './strategies/hex';
 import { findHwb } from './strategies/hwb';
 import { findWords } from './strategies/words';
+import { findTColor } from './strategies/tcolor';
 import { DecorationMap } from './lib/decoration-map';
 import { dirname } from 'path';
 
@@ -32,12 +33,20 @@ export class DocumentHighlight {
     this.disposed = false;
 
     this.document = document;
-    this.strategies = [findColorFunctionsInText, findHwb];
+    this.strategies = [
+      (text) => findColorFunctionsInText(text, viewConfig),
+      findHwb
+    ];
 
     if (viewConfig.useARGB == true) {
-      this.strategies.push(findHexARGB);
+      this.strategies.push((text) => findHexARGB(text, viewConfig));
     } else {
-      this.strategies.push(findHexRGBA);
+      this.strategies.push((text) => findHexRGBA(text, viewConfig));
+    }
+
+    // TColor() casts only mean anything as VCL colors
+    if (viewConfig.useVCL) {
+      this.strategies.push(findTColor);
     }
 
     if (colorWordsLanguages.indexOf(document.languageId) > -1 || viewConfig.matchWords) {
@@ -59,7 +68,7 @@ export class DocumentHighlight {
         isValid = false;
       }
 
-      if (isValid) this.strategies.push(findRgbNoFn);
+      if (isValid) this.strategies.push((text) => findRgbNoFn(text, viewConfig));
     }
 
     if (viewConfig.matchHslWithNoFunction) {

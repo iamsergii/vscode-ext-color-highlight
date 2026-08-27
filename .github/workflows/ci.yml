@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    # vcl_bgr_support is here so the branch gets checked before a pull request
+    # for it exists; it can go once the branch has been merged or abandoned
+    branches: [master, vcl_bgr_support]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (Node ${{ matrix.node }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      # Report every failing combination, not just the first one
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        node: ['20', '22', '24']
+        # One Windows job, to catch path and line ending problems
+        include:
+          - os: windows-latest
+            node: '22'
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run lint
+
+      - run: npm test
+
+      - run: npm run build
+
+  package:
+    name: Package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+
+      # Builds the production bundle through vscode:prepublish and checks that
+      # the manifest is actually packageable, which the build alone does not
+      - name: Package the extension
+        run: npx --yes @vscode/vsce package --out color-highlight.vsix
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: color-highlight-vsix
+          path: color-highlight.vsix
+          if-no-files-found: error

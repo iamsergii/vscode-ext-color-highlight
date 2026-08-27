@@ -1,0 +1,38 @@
+/* Fixture for "color-highlight.useBGR".
+ *
+ * Set "color-highlight.useBGR": true, reload the Extension Development Host
+ * with Ctrl+R, and the red/blue pairs below should trade places. */
+
+/* Red and blue swap */
+.swapped {
+  color: #FF0000;              /* default: red    | useBGR: blue */
+  border-color: #0000FF;       /* default: blue   | useBGR: red  */
+  background: rgb(255, 0, 0);  /* default: red    | useBGR: blue */
+  outline-color: rgb(0 0 255); /* default: blue   | useBGR: red  */
+}
+
+/* Shorthand swaps the same way */
+.shorthand {
+  color: #F00;                 /* default: red    | useBGR: blue */
+  border-color: #00F;          /* default: blue   | useBGR: red  */
+}
+
+/* Green is unchanged, its channel is in the middle either way */
+.unchanged {
+  color: #00FF00;
+  background: rgb(0, 255, 0);
+}
+
+/* Alpha stays where it is */
+.with-alpha {
+  color: #FF000080;                  /* useBGR: blue at ~50% */
+  background: rgba(255, 0, 0, 0.5);  /* useBGR: blue at 50%  */
+  border-color: rgb(255 0 0 / 50%);  /* useBGR: blue at 50%  */
+}
+
+/* Not channel ordered, so never affected by useBGR */
+.other-formats {
+  color: hsl(0, 100%, 50%);
+  background: lch(50% 100 40);
+  border-color: red;
+}
