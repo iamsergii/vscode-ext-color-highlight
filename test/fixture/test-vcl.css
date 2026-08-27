@@ -1,0 +1,43 @@
+/* Fixture for "color-highlight.useVCL" with hex literals.
+ *
+ * A VCL color is a 32 bit value: the high byte says how to read the rest, and
+ * the low three bytes are ordered blue, green, red. See
+ * docs/vcl-and-bgr-colors.md.
+ *
+ * Set "color-highlight.useVCL": true and reload with Ctrl+R. */
+
+/* Three-byte values stay CSS, so ordinary stylesheets keep working */
+.still-css {
+  color: #FF0000;        /* red in both modes   */
+  background: #00FF00;   /* green in both modes */
+  border-color: #0000FF; /* blue in both modes  */
+}
+
+/* Four-byte values are high byte $00 + BGR */
+.vcl-literals {
+  color: #000000FF;        /* default: blue  | useVCL: red    (clRed)    */
+  background: #0000FF00;   /* default: blue  | useVCL: green  (clLime)   */
+  border-color: #00FF0000; /* default: green | useVCL: blue   (clBlue)   */
+  outline-color: #0000FFFF;/* default: blue  | useVCL: yellow (clYellow) */
+}
+
+.vcl-greys {
+  color: #00000000;        /* useVCL: black  (clBlack)  */
+  background: #00808080;   /* useVCL: gray   (clGray)   */
+  border-color: #00C0C0C0; /* useVCL: silver (clSilver) */
+  outline-color: #00FFFFFF;/* useVCL: white  (clWhite)  */
+}
+
+/* A non-zero high byte is a palette or system color, not a literal color, so
+ * these are left un-highlighted in VCL mode */
+.not-literal-colors {
+  color: #80000005;        /* system color index */
+  background: #FF000005;   /* system color index */
+  border-color: #01FF0000; /* palette relative   */
+}
+
+/* 0x literals are read as VCL values too while useVCL is on */
+.c-style {
+  color: 0x00FF0000;     /* useVCL: blue */
+  background: 0x000000FF;/* useVCL: red  */
+}

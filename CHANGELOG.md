@@ -3,6 +3,11 @@
 
 ## [Unreleased]
 
+### Added
+
+- "useBGR" option to read hex and `rgb()` colors as blue, green, red
+- "useVCL" option to read Delphi/C++Builder `TColor` values, including `TColor()` casts written as `$` hex, `0x` hex or decimal. Palette and system colors (a non-zero high byte, which is what the negative `cl*` constants are) are left un-highlighted
+
 ## [2.8.0]
 
 - Support for LCH color format

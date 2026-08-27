@@ -64,6 +64,16 @@
           "description": "Highlight HEX values using ARGB instead of RGBA (default)",
           "type": "boolean"
         },
+        "color-highlight.useBGR": {
+          "default": false,
+          "description": "Read colors as BGR (blue, green, red) instead of RGB. Applies to hex values and rgb() values",
+          "type": "boolean"
+        },
+        "color-highlight.useVCL": {
+          "default": false,
+          "description": "Read Delphi/C++Builder VCL colors, including TColor() casts. Four-byte values are a high byte plus BGR; palette and system colors are not highlighted",
+          "type": "boolean"
+        },
         "color-highlight.matchRgbWithNoFunction": {
           "default": false,
           "description": "Highlight rgb without functions like rgb() ('255, 255, 255', [255, 255, 255], '255 255 255', etc.)",
