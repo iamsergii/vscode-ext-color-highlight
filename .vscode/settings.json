@@ -3,4 +3,10 @@
   "editor.tabSize": 2,
   "color-highlight.enable": true,
   "eslint.enable": true,
+
+  // Mocha Test Explorer. The glob has to be set explicitly: the default is
+  // test/**/*.js, which would also load the colour fixtures, and a fixture
+  // that is not valid JavaScript breaks discovery for every test.
+  "mochaExplorer.files": "test/unit/**/*.test.js",
+  "mochaExplorer.require": "@babel/register",
 }
